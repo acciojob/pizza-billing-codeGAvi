@@ -1,34 +1,47 @@
 package com.driver;
 
-public class Pizza {
+public class Pizza  {
 
     private int price;
     private Boolean isVeg;
     private String bill;
+    private int cheeseAmount = 80;
+    private int toppingAmount = 70;
+    private int paperBagAmount = 20;
 
     public Pizza(Boolean isVeg){
         this.isVeg = isVeg;
-        // your code goes here
+        if(isVeg){
+            // base price will be 300
+            this.price = 300;
+
+        }
+        else {
+            // price for non-vej: 400
+            this.price = 400;
+            this.toppingAmount =120;
+        }
+        this.bill = "Base Price Of The Pizza: " + this.price + "\n";
     }
 
-    public int getPrice(){
-        return this.price;
-    }
 
     public void addExtraCheese(){
-        // your code goes here
+        this.price += this.cheeseAmount;
+        this.bill += "Extra Cheese Added: " + this.cheeseAmount + "\n";
     }
 
     public void addExtraToppings(){
-        // your code goes here
+        this.price += this.toppingAmount;
+        this.bill += "Extra Toppings Added: " + this.toppingAmount + "\n";
     }
 
     public void addTakeaway(){
-        // your code goes here
+        this.price += this.paperBagAmount;
+        this.bill += "Paper Bag Added: " + this.paperBagAmount + "\n";
     }
 
     public String getBill(){
-        // your code goes here
+       this.bill += "Total Price Of The Pizza: " + this.price;
         return this.bill;
     }
 }
